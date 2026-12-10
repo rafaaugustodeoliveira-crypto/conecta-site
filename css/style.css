@@ -262,3 +262,59 @@
     .hero-img img{transform:none}
     body::after{display:none}
   }
+
+/* ===== MOTION (GSAP + Lenis) ===== */
+
+/* 2. foto que expande para tela cheia */
+.xpand{position:relative;height:100vh;margin-top:10px}
+.xpand-media{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 4% 0 4% round 28px);will-change:clip-path}
+.xpand-media img{width:100%;height:100%;object-fit:cover;object-position:30% center;transform:scale(1.2);will-change:transform}
+.xpand-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,11,0) 45%,rgba(13,14,11,.75));pointer-events:none}
+.xpand-cap{position:absolute;left:5%;right:5%;bottom:6vh;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.xpand-cap span{background:rgba(13,14,11,.75);backdrop-filter:blur(6px);padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:600}
+.xpand-cap b{font-size:clamp(1.6rem,4vw,3.6rem);font-weight:900;letter-spacing:-.03em;line-height:1;text-transform:uppercase;text-align:center;opacity:0}
+
+/* 3. serviços em rolagem horizontal */
+.hsvc{position:relative;padding:110px 0 70px}
+.hsvc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px}
+.hsvc-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:var(--muted);font-weight:600}
+.hsvc-count{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.hsvc-count b{color:var(--lime);font-size:2.2rem;font-weight:900}
+.hsvc-hint{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.hsvc-track{display:flex;gap:22px;padding:0 4vw;will-change:transform}
+.hcard{position:relative;flex:0 0 clamp(300px,34vw,480px);height:clamp(380px,56vh,520px);border:1px solid var(--line);border-radius:24px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-2);overflow:hidden;transition:border-color .4s,transform .5s var(--ease)}
+.hcard::before{content:"";position:absolute;inset:0;background:var(--lime);transform:translateY(101%);transition:transform .6s var(--ease)}
+.hcard:hover::before{transform:translateY(0)}
+.hcard:hover{border-color:var(--lime)}
+.hcard > *{position:relative;z-index:1}
+.hn{font-size:clamp(5rem,9vw,8rem);font-weight:900;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--lime);transition:-webkit-text-stroke-color .4s,color .4s}
+.hcard:hover .hn{color:#111;-webkit-text-stroke-color:#111}
+.hbody h3{font-size:clamp(1.5rem,2.2vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:12px;transition:color .4s}
+.hbody p{color:var(--muted);font-size:.98rem;margin-bottom:22px;transition:color .4s}
+.hgo{font-weight:700;font-size:.9rem;border-bottom:2px solid var(--lime);padding-bottom:3px;transition:border-color .4s,color .4s}
+.hcard:hover h3,.hcard:hover .hgo{color:#111}.hcard:hover p{color:#2a2a2a}.hcard:hover .hgo{border-color:#111}
+.hsvc-bar{height:3px;background:var(--line);margin:0 0 34px;border-radius:3px;overflow:hidden}
+.hsvc-bar i{display:block;height:100%;width:0;background:var(--lime)}
+
+/* 4. SplitText: máscara por linha */
+[data-st]{visibility:hidden}
+[data-st].st-ready{visibility:visible}
+
+@media (max-width:900px){
+  .xpand{height:80vh}
+  .xpand-cap{flex-direction:column;align-items:flex-start;gap:8px}
+  .xpand-cap b{text-align:left}
+  .hsvc{padding:80px 0 40px}
+  .hsvc-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:28px}
+  .hsvc-meta{align-items:flex-start}
+  .hsvc-track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px;scrollbar-width:none}
+  .hsvc-track::-webkit-scrollbar{display:none}
+  .hcard{flex-basis:82vw;height:440px;scroll-snap-align:center;padding:26px}
+  .hsvc-hint{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-st]{visibility:visible}
+  .xpand-media{clip-path:inset(0 4% 0 4% round 28px)}
+  .xpand-media img{transform:none}
+  .xpand-cap b{opacity:1}
+}

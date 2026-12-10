@@ -63,7 +63,7 @@
     return {tr:tr,dir:parseFloat(m.dataset.marquee),x:0};
   });
 
-  var hdr=document.getElementById('hdr'),heroImg=document.querySelector('#heroImg img'),heroBox=document.getElementById('heroImg');
+  var hdr=document.getElementById('hdr');
   var par=[].slice.call(document.querySelectorAll('[data-parallax]'));
   var lastY=window.scrollY,vel=0;
 
@@ -75,10 +75,6 @@
     hdr.classList.toggle('scrolled',y>40);
     if(Math.abs(d)>4) hdr.classList.toggle('hide',d>0&&y>400);
 
-    // zoom do hero
-    var r=heroBox.getBoundingClientRect();
-    var p=Math.min(Math.max(1-(r.top/vh),0),1.6);
-    heroImg.style.transform='scale('+(1.25-Math.min(p,1)*0.25)+') translateY('+(Math.max(p-1,0)*8)+'%)';
 
     // parallax
     par.forEach(function(img){
